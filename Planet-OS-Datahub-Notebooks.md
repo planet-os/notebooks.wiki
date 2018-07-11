@@ -1,0 +1,1 @@
+This repository contains sample Jupyter notebooks and resources related to the [Planet OS Datahub](http://data.planetos.com/). Please refer to README.md for instructions on how to install the required dependencies and get started working with the notebooks.
