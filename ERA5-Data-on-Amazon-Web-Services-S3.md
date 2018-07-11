@@ -11,7 +11,7 @@ Data is currently available since 2008, but will be continuously extended backwa
 <table>
   <tr>
     <td>Source</td>
-    <td>[ECMWF WebAPI](http://apps.ecmwf.int/data-catalogues/era5/)</td>
+    <td><a href="http://apps.ecmwf.int/data-catalogues/era5/">ECMWF WebAPI</a></td>
   </tr>
   <tr>
     <td>Category</td>
