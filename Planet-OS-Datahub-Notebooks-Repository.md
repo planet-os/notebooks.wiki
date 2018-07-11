@@ -1,1 +1,0 @@
-This repository contains sample Jupyter notebooks and resources related to the Planet OS Datahub.
