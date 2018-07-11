@@ -11,7 +11,7 @@ Data is currently available since 2008, but will be continuously extended backwa
 <table>
   <tr>
     <td>Source</td>
-    <td>ECMWF WebAPI</td>
+    <td>[ECMWF WebAPI](http://apps.ecmwf.int/data-catalogues/era5/)</td>
   </tr>
   <tr>
     <td>Category</td>
@@ -23,7 +23,7 @@ Data is currently available since 2008, but will be continuously extended backwa
   </tr>
   <tr>
     <td>License</td>
-    <td>Generated using Copernicus Climate Change Service Information 2018. See http://apps.ecmwf.int/datasets/licences/copernicus/ for additional information.</td>
+    <td>Generated using Copernicus Climate Change Service Information 2018. See [http://apps.ecmwf.int/datasets/licences/copernicus/](http://apps.ecmwf.int/datasets/licences/copernicus/) for additional information.</td>
   </tr>
   <tr>
     <td>Storage</td>
@@ -31,18 +31,14 @@ Data is currently available since 2008, but will be continuously extended backwa
   </tr>
   <tr>
     <td>Location</td>
-    <td>Amazon Resource Name (ARN)
-arn:aws:s3:::era5-pds
-
-AWS Region
-us-east-1
-
-URL
-http://era5-pds.s3.amazonaws.com/</td>
+    <td>**Amazon Resource Name (ARN)**<br/>arn:aws:s3:::era5-pds<br/><br/>
+        **AWS Region**<br/>us-east-1<br/><br/>
+        **URL**<br/>[http://era5-pds.s3.amazonaws.com/](http://era5-pds.s3.amazonaws.com/)
+    </td>
   </tr>
   <tr>
     <td>Update Frequency</td>
-    <td>New data is published monthly. The ERA5 Public Release Plan is available at http://climate.copernicus.eu/products/climate-reanalysis</td>
+    <td>New data is published monthly. The ERA5 Public Release Plan is available at [http://climate.copernicus.eu/products/climate-reanalysis](http://climate.copernicus.eu/products/climate-reanalysis)</td>
   </tr>
 </table>
 
@@ -53,8 +49,8 @@ The table below lists the 15 ERA5 variables that are available on S3. All variab
 
 <table>
   <tr>
-    <td>Variable Name</td>
-    <td>File Name</td>
+    <th>**Variable Name**</th>
+    <th>**File Name**</th>
   </tr>
   <tr>
     <td>10 metre U wind component</td>
@@ -123,18 +119,15 @@ The date and time of the variable data is the valid time, with a mapping from fo
 
 <table>
   <tr>
-    <td>Valid Time</td>
-    <td></td>
-    <td>ERA5 HRES Sub-Daily Forecast</td>
-    <td></td>
-    <td></td>
+    <th colspan=2>Valid Time</th>
+    <th colspan=3>ERA5 HRES Sub-Daily Forecast</th>
   </tr>
   <tr>
-    <td>Date</td>
-    <td>Time</td>
-    <td>Date</td>
-    <td>Forecast Run</td>
-    <td>Step</td>
+    <td>**Date**</td>
+    <td>**Time**</td>
+    <td>**Date**</td>
+    <td>**Forecast Run**</td>
+    <td>**Step**</td>
   </tr>
   <tr>
     <td>date</td>
@@ -180,7 +173,6 @@ The date and time of the variable data is the valid time, with a mapping from fo
   </tr>
 </table>
 
-
 If there are specific variables you would like to recommend for future inclusion, please contact [datahub@intertrust.com](mailto:datahub@intertrust.com).
 
 # Data Structure
@@ -189,15 +181,13 @@ The ERA5 dataset has been transformed to optimize access by specific variables a
 
 The data is structured as follows:
 
+```
     /{year}/{month}/main.nc
-
                    /data/{var1}.nc4
-
                         /{var2}.nc4
-
                         /{....}.nc4
-
                         /{varN}.nc4
+```
 
 where **year** is expressed as four digits (e.g. YYYY) and **month** as two digits (e.g. MM). Individual data variables (**var1** through **varN**) use names corresponding to [NetCDF CF standard names convention](http://cfconventions.org) plus any applicable additional info, such as vertical coordinate.
 
@@ -205,7 +195,9 @@ Granule variable structure and metadata attributes are stored in **main.nc**. Th
 
 A sample path for air temperature would take the following form:
 
+```
     /2008/01/data/air_temperature_at_2_metres.nc4
+```
 
 Note that due to the nature of the ERA5 forecast timing, which is run twice daily at 06:00 and 18:00 UTC, monthly data files begins with data from 07:00 on the first of the month and continue through 06:00 of the following month. This means the first six hours of data for each month are contained in the previous month’s file.
 
@@ -228,9 +220,6 @@ This dataset is also accessible via the [Planet OS Datahub](https://data.planeto
 # Use Cases & Examples
 
 * [Accessing ERA5 Data on S3 Using Boto](https://github.com/planet-os/notebooks/blob/master/aws/era5-s3-via-boto.ipynb)
-
 * [Analyzing wind speed and temperature relation in Estonia](https://medium.com/planet-os/too-cold-for-more-wind-e6fa6038ec41)
-
 * [Using the Planet OS Datahub API to work with ERA5 data in python](https://github.com/planet-os/notebooks/blob/master/api-examples/ERA5_tutorial.ipynb)
-
 * [Evaluation of global horizontal irradiance estimates](https://doi.org/10.1016/j.solener.2018.02.059)
