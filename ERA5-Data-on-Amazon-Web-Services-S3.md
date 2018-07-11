@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 ERA5 Climate reanalysis provides a numerical assessment of the modern climate. It is produced by a similar process as regular numerical weather forecast, a data assimilation and forecast loop, taking into account most of the available meteorological observations and analyses them with state of the art numerical model, producing a continuous, spatially consistent and homogeneous dataset.
 
@@ -6,7 +6,7 @@ The dataset provides all essential atmospheric meteorological parameters like, b
 
 Data is currently available since 2008, but will be continuously extended backwards, first until 1979 and then to 1950.
 
-# Overview
+## Overview
 
 <table>
   <tr>
@@ -23,7 +23,7 @@ Data is currently available since 2008, but will be continuously extended backwa
   </tr>
   <tr>
     <td>License</td>
-    <td>Generated using Copernicus Climate Change Service Information 2018. See [http://apps.ecmwf.int/datasets/licences/copernicus/](http://apps.ecmwf.int/datasets/licences/copernicus/) for additional information.</td>
+    <td>Generated using Copernicus Climate Change Service Information 2018. See <a href="http://apps.ecmwf.int/datasets/licences/copernicus/">http://apps.ecmwf.int/datasets/licences/copernicus/</a> for additional information.</td>
   </tr>
   <tr>
     <td>Storage</td>
@@ -31,26 +31,26 @@ Data is currently available since 2008, but will be continuously extended backwa
   </tr>
   <tr>
     <td>Location</td>
-    <td>**Amazon Resource Name (ARN)**<br/>arn:aws:s3:::era5-pds<br/><br/>
-        **AWS Region**<br/>us-east-1<br/><br/>
-        **URL**<br/>[http://era5-pds.s3.amazonaws.com/](http://era5-pds.s3.amazonaws.com/)
+    <td><strong>Amazon Resource Name (ARN)</strong><br/>arn:aws:s3:::era5-pds<br/><br/>
+        <strong>AWS Region</strong><br/>us-east-1<br/><br/>
+        <strong>URL</strong><br/><a href="http://era5-pds.s3.amazonaws.com/">http://era5-pds.s3.amazonaws.com/</a>
     </td>
   </tr>
   <tr>
     <td>Update Frequency</td>
-    <td>New data is published monthly. The ERA5 Public Release Plan is available at [http://climate.copernicus.eu/products/climate-reanalysis](http://climate.copernicus.eu/products/climate-reanalysis)</td>
+    <td>New data is published monthly. The ERA5 Public Release Plan is available at <a href="http://climate.copernicus.eu/products/climate-reanalysis">http://climate.copernicus.eu/products/climate-reanalysis</a></td>
   </tr>
 </table>
 
 
-# Variables
+## Variables
 
 The table below lists the 15 ERA5 variables that are available on S3. All variables are surface or single level parameters sourced from the HRES sub-daily forecast stream.
 
 <table>
   <tr>
-    <th>**Variable Name**</th>
-    <th>**File Name**</th>
+    <th>Variable Name</th>
+    <th>File Name</th>
   </tr>
   <tr>
     <td>10 metre U wind component</td>
@@ -114,7 +114,6 @@ The table below lists the 15 ERA5 variables that are available on S3. All variab
   </tr>
 </table>
 
-
 The date and time of the variable data is the valid time, with a mapping from forecast time to valid time corresponding to that outlined in [Table 0 of the ECMWF ERA5 documentation.](https://software.ecmwf.int/wiki/display/CKB/ERA5+data+documentation#ERA5datadocumentation-Dataorganisationandaccess) In this mapping, the first 12 forecast hours are used from each forecast run, which occur at 06:00 and 18:00 UTC. A sample highlighting key times of this mapping is included below for reference.
 
 <table>
@@ -123,11 +122,11 @@ The date and time of the variable data is the valid time, with a mapping from fo
     <th colspan=3>ERA5 HRES Sub-Daily Forecast</th>
   </tr>
   <tr>
-    <td>**Date**</td>
-    <td>**Time**</td>
-    <td>**Date**</td>
-    <td>**Forecast Run**</td>
-    <td>**Step**</td>
+    <td>Date</td>
+    <td>Time</td>
+    <td>Date</td>
+    <td>Forecast Run</td>
+    <td>Step</td>
   </tr>
   <tr>
     <td>date</td>
@@ -175,18 +174,18 @@ The date and time of the variable data is the valid time, with a mapping from fo
 
 If there are specific variables you would like to recommend for future inclusion, please contact [datahub@intertrust.com](mailto:datahub@intertrust.com).
 
-# Data Structure
+## Data Structure
 
 The ERA5 dataset has been transformed to optimize access by specific variables and temporal ranges. To accommodate this, data is divided into distinct NetCDF 4 granules organized by year, month, and variable name. 
 
 The data is structured as follows:
 
 ```
-    /{year}/{month}/main.nc
-                   /data/{var1}.nc4
-                        /{var2}.nc4
-                        /{....}.nc4
-                        /{varN}.nc4
+/{year}/{month}/main.nc
+               /data/{var1}.nc4
+                    /{var2}.nc4
+                    /{....}.nc4
+                    /{varN}.nc4
 ```
 
 where **year** is expressed as four digits (e.g. YYYY) and **month** as two digits (e.g. MM). Individual data variables (**var1** through **varN**) use names corresponding to [NetCDF CF standard names convention](http://cfconventions.org) plus any applicable additional info, such as vertical coordinate.
@@ -196,18 +195,18 @@ Granule variable structure and metadata attributes are stored in **main.nc**. Th
 A sample path for air temperature would take the following form:
 
 ```
-    /2008/01/data/air_temperature_at_2_metres.nc4
+/2008/01/data/air_temperature_at_2_metres.nc4
 ```
 
 Note that due to the nature of the ERA5 forecast timing, which is run twice daily at 06:00 and 18:00 UTC, monthly data files begins with data from 07:00 on the first of the month and continue through 06:00 of the following month. This means the first six hours of data for each month are contained in the previous month’s file.
 
-# Versioning
+## Versioning
 
 To provide a means for correcting potential processing errors in individual granule files, [bucket versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html) will be used. This solution allows for consistent S3 file paths for end users of the data, and also allows for recovery of previous file versions if necessary. Should an issue occur that requires the rewriting of data granules, we will publish details of the incident as well as the affected files on the ERA5 dataset page.
 
 In the unlikely event that a major update impacting the data structure or its dimensionality be required, such changes would be published as a distinct version of the dataset.
 
-# Data Access
+## Data Access
 
 The data is publicly available in the ERA5 S3 bucket (era5-pds) and may be directly accessed there. Please note that the best transfer speeds will be achieved by accessing the data from an EC2 instance located in the same AWS region as the S3 bucket (us-east-1).
 
@@ -217,7 +216,7 @@ Another option is to use the [AWS SDK or CLI.](https://docs.aws.amazon.com/Amazo
 
 This dataset is also accessible via the [Planet OS Datahub](https://data.planetos.com/datasets/ecmwf_era5), which provides a RESTful API that supports JSON and CSV responses to point and polygon based queries.
 
-# Use Cases & Examples
+## Use Cases & Examples
 
 * [Accessing ERA5 Data on S3 Using Boto](https://github.com/planet-os/notebooks/blob/master/aws/era5-s3-via-boto.ipynb)
 * [Analyzing wind speed and temperature relation in Estonia](https://medium.com/planet-os/too-cold-for-more-wind-e6fa6038ec41)
